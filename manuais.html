@@ -1,0 +1,72 @@
+<!doctype html><html lang='pt'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width, initial-scale=1'/><title>Manuais — Oficina IA</title><link rel='stylesheet' href='./assets/css/theme.css'/><script>(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.add('light');document.body&&document.body.classList.add('light');}}catch(e){}})();</script></head><body><header class='header'><div class='container'><div class='nav'><a class='brand' href='./index.html'><img src='./assets/img/logo.svg' style='height:26px;width:26px'/> <span>Oficina IA</span></a><a class='link' href='./tutorials.html'>Tutoriais</a><a class='link' href='./assistente.html'>Assistente IA</a><a class='link' href='./manuais.html'>Manuais</a><a class='link' href='./sobre.html'>Sobre</a><div class='spacer'></div><button class='theme-toggle' onclick="(function(){var el=document.documentElement;el.classList.toggle('light');document.body.classList.toggle('light');try{localStorage.setItem('theme', el.classList.contains('light')?'light':'dark');}catch(e){}})()">Tema</button></div></div></header><div class='container'>
+<section class="section">
+  <h1 style="margin:0 0 8px 0">Manuais por marca</h1>
+  <p class="sub">Procure por marca/modelo e tipo (Utilizador, Manutenção, Reparação). Adicione os PDFs a <code>assets/manuals/&lt;marca&gt;/</code>.</p>
+  <div class="row" style="margin:10px 0">
+    <select id="brand" class="input" style="max-width:240px"></select>
+    <input id="q" class="input" placeholder="Procurar modelo ou título..." />
+  </div>
+  <div class="row" style="margin:6px 0">
+    <label class="row" style="align-items:center"><input type="checkbox" id="cat-owner" checked style="margin-right:6px"/> Utilizador</label>
+    <label class="row" style="align-items:center"><input type="checkbox" id="cat-maintenance" checked style="margin-right:6px"/> Manutenção</label>
+    <label class="row" style="align-items:center"><input type="checkbox" id="cat-repair" checked style="margin-right:6px"/> Reparação</label>
+    <button id="btn-lista" class="btn" style="margin-left:auto">Gerar lista para download</button>
+  </div>
+  <div class="meta" id="count"></div>
+  <div id="list" class="cards" style="margin-top:12px"></div>
+  <div class="notice" style="margin-top:12px">Links só funcionam se o PDF existir no repositório. Respeite direitos de autor.</div>
+</section>
+<script src="./assets/js/manuals.js"></script>
+<script>
+(function(){
+  const sel = document.getElementById('brand');
+  const q = document.getElementById('q');
+  const list = document.getElementById('list');
+  const count = document.getElementById('count');
+  const cOwner=document.getElementById('cat-owner');
+  const cMaint=document.getElementById('cat-maintenance');
+  const cRepair=document.getElementById('cat-repair');
+  const btnLista=document.getElementById('btn-lista');
+  const data = window.MANUALS || {};
+  const brands = ['Todas'].concat(Object.keys(data).sort());
+  sel.innerHTML = brands.map(b => '<option>'+b+'</option>').join('');
+  function badge(cat){
+    if(cat==='owner') return '<span class="badge">Utilizador</span>';
+    if(cat==='maintenance') return '<span class="badge">Manutenção</span>';
+    if(cat==='repair') return '<span class="badge" style="background:rgba(251,191,36,.15);border-color:#8a6d1f;color:#facc15">Reparação</span>';
+    return '<span class="badge">Outro</span>';
+  }
+  function render(){
+    const brand = sel.value;
+    const term = (q.value||'').toLowerCase();
+    const items = [];
+    Object.keys(data).forEach(br => {
+      if(brand!=='Todas' && br!==brand) return;
+      (data[br]||[]).forEach(m => {
+        if((m.category==='owner' && !cOwner.checked) || (m.category==='maintenance' && !cMaint.checked) || (m.category==='repair' && !cRepair.checked)) return;
+        const full = (br+' '+m.model+' '+m.title).toLowerCase();
+        if(term && !full.includes(term)) return;
+        items.push(Object.assign({brand:br}, m));
+      });
+    });
+    count.textContent = items.length + ' resultado(s)';
+    list.innerHTML = items.map(m => {
+      const icon = m.category==='owner' ? 'battery.svg' : (m.category==='maintenance' ? 'oil-change.svg' : 'diagram-serpentine.svg');
+      return '<a class="card" href="./'+m.file+'" target="_blank"><div style="display:flex;gap:12px;align-items:center"><img src="./assets/img/'+icon+'" style="height:40px"/><div><div style="font-weight:800">'+m.brand+' — '+m.model+'</div><div class="meta">'+m.title+'</div></div><div style="margin-left:auto">'+badge(m.category)+'</div></div></a>';
+    }).join('') || '<div class="card">Sem resultados.</div>';
+  }
+  sel.addEventListener('change', render);
+  q.addEventListener('input', render);
+  cOwner.addEventListener('change', render);
+  cMaint.addEventListener('change', render);
+  cRepair.addEventListener('change', render);
+  btnLista.addEventListener('click', function(){
+    const links = Array.from(list.querySelectorAll('a.card')).map(a=>location.origin+location.pathname.replace(/\/[^/]*$/, '/')+a.getAttribute('href'));
+    const blob = new Blob([links.join('\n')+'\n'], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download='manuais-links.txt'; a.click(); setTimeout(()=>URL.revokeObjectURL(url), 3000);
+  });
+  render();
+})();
+</script>
+</div><footer class='footer'><div class='container'><div class='row' style='justify-content:space-between'><div>&copy; 2025 Oficina IA — Conteúdo educativo.</div><div>Feito com 🔧 e ❤️</div></div></div></footer><script src='./assets/js/kb.js' defer></script><script src='./assets/js/config.js' defer></script><script src='./assets/js/app.js' defer></script></body></html>

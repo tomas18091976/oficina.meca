@@ -1,0 +1,27 @@
+<!doctype html><html lang='pt'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width, initial-scale=1'/><title>Oficina IA — Pro (Tema Mecânico)</title><link rel='stylesheet' href='./assets/css/theme.css'/><script>(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.add('light');document.body&&document.body.classList.add('light');}}catch(e){}})();</script></head><body><header class='header'><div class='container'><div class='nav'><a class='brand' href='./index.html'><img src='./assets/img/logo.svg' style='height:26px;width:26px'/> <span>Oficina IA</span></a><a class='link' href='./tutorials.html'>Tutoriais</a><a class='link' href='./assistente.html'>Assistente IA</a><a class='link' href='./manuais.html'>Manuais</a><a class='link' href='./sobre.html'>Sobre</a><div class='spacer'></div><button class='theme-toggle' onclick="(function(){var el=document.documentElement;el.classList.toggle('light');document.body.classList.toggle('light');try{localStorage.setItem('theme', el.classList.contains('light')?'light':'dark');}catch(e){}})()">Tema</button></div></div></header><div class='container'>
+<section class="hero">
+  <h1>Oficina IA — Faça manutenção automóvel como um profissional</h1>
+  <p class="sub">Tema mecânico, tutoriais com diagramas, catálogo de manuais por marca e um assistente com opção de IA real via função serverless.</p>
+  <div class="cta">
+    <a class="btn primary" href="./assistente.html">Falar com a Assistente</a>
+    <a class="btn ghost" href="./manuais.html">Abrir Manuais</a>
+  </div>
+</section>
+<section class="section">
+  <div class="row" style="gap:10px">
+    <form id="search-form" class="row" style="width:100%">
+      <input id="search-input" class="input" placeholder="Procurar tutoriais: óleo, travões, bateria..." />
+      <button class="btn" type="submit">Pesquisar</button>
+    </form>
+  </div>
+  <div id="search-results" class="cards" style="margin-top:14px"></div>
+</section>
+<section class="section">
+  <h2 style="margin:0 0 10px 0">Populares</h2>
+  <div class="cards">
+    <a class="card" href="./tutorials/troca-de-oleo.html"><div style="font-weight:800">Troca de Óleo do Motor</div><div class="meta">Iniciante • 30–60 min</div></a>
+    <a class="card" href="./tutorials/substituicao-pastilhas-travao.html"><div style="font-weight:800">Pastilhas de Travão (dianteiras)</div><div class="meta">Intermédio • 60–120 min</div></a>
+    <a class="card" href="./tutorials/substituir-bateria.html"><div style="font-weight:800">Substituição da Bateria</div><div class="meta">Iniciante • 20–40 min</div></a>
+  </div>
+</section>
+</div><footer class='footer'><div class='container'><div class='row' style='justify-content:space-between'><div>&copy; 2025 Oficina IA — Conteúdo educativo.</div><div>Feito com 🔧 e ❤️</div></div></div></footer><script src='./assets/js/kb.js' defer></script><script src='./assets/js/config.js' defer></script><script src='./assets/js/app.js' defer></script></body></html>
